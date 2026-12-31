@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surat Kecil di Ujung Tahun</title>
+  <title>Untuk Kamu</title>
   <meta name="description" content="Ada surat kecil untukmu sebelum tahun ini berganti." />
-  <meta property="og:title" content="Surat Kecil di Ujung Tahun" />
+  <meta property="og:title" content="Untuk Kamu" />
   <meta property="og:description" content="Ketuk segel lilin untuk membuka surat." />
+  <meta property="og:image" content="https://bariq595-web.github.io/untuk-kamu/assets/evening-postcard.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -955,7 +956,7 @@
           <div class="envelope-flap" aria-hidden="true"></div>
           <div class="envelope-pocket" aria-hidden="true"></div>
 
-          <div id="envelope-to-label" class="envelope-recipient">Untukmu</div>
+          <div id="envelope-to-label" class="envelope-recipient">Untuk kamu</div>
 
           <div class="postage-stamp" aria-hidden="true">
             <div class="postage-stamp-inner">
@@ -1138,9 +1139,9 @@
       var params = new URLSearchParams(window.location.search);
       var initialTo = (params.get('untuk') || '').trim();
       var initialFrom = (params.get('dari') || '').trim();
-      var isSharedMode = params.get('kirim') === '1';
+      var isEditMode = params.get('atur') === '1';
 
-      if (isSharedMode) {
+      if (!isEditMode) {
         senderTools.classList.add('is-hidden');
       }
 
@@ -1152,7 +1153,7 @@
           envelopeToLabel.textContent = 'Untuk ' + cleanTo;
           letterSalutation.textContent = 'Untuk ' + cleanTo + ', yang paling sabar menghadapi isi kepalaku,';
         } else {
-          envelopeToLabel.textContent = 'Untukmu';
+          envelopeToLabel.textContent = 'Untuk kamu';
           letterSalutation.textContent = 'Untukmu, yang paling sabar menghadapi isi kepalaku,';
         }
 
@@ -1394,7 +1395,8 @@
         } else {
           urlObj.searchParams.delete('dari');
         }
-        urlObj.searchParams.set('kirim', '1');
+        urlObj.searchParams.delete('atur');
+        urlObj.searchParams.delete('kirim');
         var shareUrl = urlObj.toString();
 
         var isLocalFile = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
